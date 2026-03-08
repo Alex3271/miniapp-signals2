@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>AI Trading Signals</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+
+body{
+background:#0f172a;
+color:white;
+font-family:Arial;
+text-align:center;
+}
+
+button{
+padding:15px;
+margin:10px;
+font-size:18px;
+border-radius:10px;
+border:none;
+}
+
+.buy{
+background:green;
+color:white;
+}
+
+.sell{
+background:red;
+color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>📊 Trading Signals</h2>
+
+<button onclick="getSignal('BTCUSDT')" class="buy">BTC/USDT</button>
+<button onclick="getSignal('EURUSD')" class="sell">EUR/USD</button>
+
+<p id="result"></p>
+
+<script>
+
+function getSignal(pair){
+
+let signals = ["BUY","SELL"]
+let random = signals[Math.floor(Math.random()*signals.length)]
+
+document.getElementById("result").innerHTML =
+"Сигнал для "+pair+": "+random
+
+}
+
+</script>
+
+</body>
+</html>
